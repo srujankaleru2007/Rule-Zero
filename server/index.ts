@@ -5,7 +5,7 @@ import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { decide } from './director.js';
 import { rivalryRouter } from './rivalry.js';
-import { shiftDimensions, type Context, type Decision } from '../shared/contracts.js';
+import { realmTickets, type Context, type Decision } from '../shared/contracts.js';
 import { spawnRealm } from '../shared/spawn.js';
 
 type Session = { context: Context; pending: Decision; eventId: string; scheduledAt: number; source: string; busy: boolean; lastAccess: number };
@@ -20,7 +20,7 @@ function view(s: Session) {
 }
 app.post('/api/session', async (_req, res) => {
   if (sessions.size >= 500) { res.status(503).json({ error: 'Session capacity reached' }); return; }
-  const context: Context = { playerId: randomUUID(), currentDimension: spawnRealm(randomInt(shiftDimensions.length)), seed: randomInt(1, 1000000), energy: 0, survivalSeconds: 0, shifts: 0 };
+  const context: Context = { playerId: randomUUID(), currentDimension: spawnRealm(randomInt(realmTickets().length)), seed: randomInt(1, 1000000), energy: 0, survivalSeconds: 0, shifts: 0 };
   const result = await decide(context);
   const s: Session = { context, pending: result.decision, source: result.source, eventId: randomUUID(),
     scheduledAt: Date.now() + result.decision.shiftDelaySeconds * 1000, busy: false, lastAccess: Date.now() };

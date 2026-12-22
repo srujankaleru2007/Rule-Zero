@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { randomInt, randomUUID } from 'node:crypto';
 import { decide, fallback } from './director.js';
-import { bounds, dimensions, shiftDimensions, type Context, type Decision, type Dimension } from '../shared/contracts.js';
+import { bounds, dimensions, realmTickets, type Context, type Decision, type Dimension } from '../shared/contracts.js';
 import { spawnRealm, spawnPosition } from '../shared/spawn.js';
 import { PHYSICS_STEP, realmPhysics, stepTemperature, temperatureDamage, stepStamina, surfaceTraction, destinationPlacement, lavaDamage } from '../shared/realmPhysics.js';
 import { createEcosystem, advanceEcosystem, creatureDamage, harvestPlant, type Ecosystem } from '../shared/ecosystem.js';
@@ -34,7 +34,7 @@ function ecosystemFor(p:Player) {
 }
 
 function makePlayer(name:string,seed:number,mode:MatchMode):Player {
-  const context:Context={playerId:randomUUID(),currentDimension:spawnRealm(randomInt(shiftDimensions.length)),seed,energy:0,survivalSeconds:0,shifts:0,mode};
+  const context:Context={playerId:randomUUID(),currentDimension:spawnRealm(randomInt(realmTickets().length)),seed,energy:0,survivalSeconds:0,shifts:0,mode};
   const spawn=spawnPosition(context.currentDimension,seed);
   const pending=fallback(context);
   return {context,name,token:randomUUID(),x:spawn.x,z:spawn.z,y:spawn.y,vy:0,vx:0,vz:0,health:100,collected:new Set(),discoveries:new Set(),

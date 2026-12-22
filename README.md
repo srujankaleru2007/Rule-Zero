@@ -55,7 +55,44 @@ npm run build
 npm start
 ```
 
-The production server serves the built client and API at http://localhost:3001. Install development dependencies as well because the server runs through tsx.
+The production server serves the built client and API at http://localhost:3001.
+
+## Production deployment
+
+Build with Node.js 22.12 or newer and npm.
+
+```sh
+npm ci
+npm run build
+npm run test:production
+npm start
+```
+
+The build produces `dist/` for the browser and `dist-server/` for the compiled
+Node server. A runtime installation can use `npm ci --omit=dev`. Set `PORT` to
+the port assigned by your host. The server serves the client and API on the same
+origin. Use `/api/health` for the host health check. Keep both build directories
+in the deployed image or filesystem.
+
+For a container deployment, build and run the included image.
+
+```sh
+docker build -t rule-zero .
+docker run --rm -p 3001:3001 -e PORT=3001 rule-zero
+```
+
+Set optional Director environment variables in the hosting platform. The game
+uses its local fallback when no provider is configured. Multiplayer rooms and
+sessions live in memory, so run one server instance for now. Restarts end active
+sessions. The Docker image includes the bundled client and server.
+
+## Realm frequency
+
+Muspelheim has four selection tickets and each other active realm has one.
+This gives it a 40% chance at spawn and about a 44% chance on a shift when the
+current realm is not Muspelheim. Consecutive shifts to the same realm remain
+excluded. The Director selects among the permitted destinations on each turn.
+Adjust the ticket count in `shared/contracts.ts` to tune the distribution.
 
 ## World transformation and audio
 

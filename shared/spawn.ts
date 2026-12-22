@@ -1,11 +1,12 @@
-import { shiftDimensions, type Dimension } from './contracts.js';
+import { realmTickets, type Dimension } from './contracts.js';
 import { terrainSurfaceHeight, riverDistance, riverWidth } from './terrain.js';
 import { destinationPlacement } from './realmPhysics.js';
 import { worldHazards } from './rivalry.js';
 
 // Midgard is reserved for the ending and Void is retired.
 export function spawnRealm(index:number):Dimension {
-  return shiftDimensions[Math.max(0,Math.min(shiftDimensions.length-1,Math.floor(index)))];
+  const tickets=realmTickets();
+  return tickets[Math.max(0,Math.min(tickets.length-1,Math.floor(index)))];
 }
 
 export function spawnPosition(realm:Dimension,seed:number) {

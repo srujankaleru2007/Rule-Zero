@@ -36,6 +36,11 @@ export function fallback(c: Context): Decision {
     transitionCue: dimensionCues[nextDimension] };
 }
 export async function decide(c: Context): Promise<{ decision: Decision; source: 'ai' | 'fallback' }> {
+  const baseline=fallback(c);
+  // Draw the weighted Muspelheim opportunity before consulting the provider.
+  // The Director chooses among the remaining realms on non-Muspelheim turns.
+  const allowed=baseline.nextDimension==='MUSPELHEIM' ? ['MUSPELHEIM'] :
+    shiftDimensions.filter(d=>d!==c.currentDimension && d!=='MUSPELHEIM');
   const key = process.env.AI_API_KEY;
   if (key && key !== 'replace_with_your_key' && process.env.AI_PROVIDER === 'gemini') {
     try {
@@ -43,15 +48,15 @@ export async function decide(c: Context): Promise<{ decision: Decision; source: 
       const response = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent', {
         method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
         signal: AbortSignal.timeout(6000),
-        body: JSON.stringify({ contents: [{ parts: [{ text: 'You are a fair game director. Return JSON only. Choose a dimension different from the current one from ' + shiftDimensions.join(', ') + '. Delay ' + bounds.minDelay + '-' + bounds.maxDelay + ' seconds. globalEvent NONE, ASH_FALL only for MUSPELHEIM, or BLIZZARD only for NIFLHEIM. modifiers gravity 0.8-1.2, friction 0.1-1, hazardIntensity 0.5-1. transitionCue must match this mapping: ' + JSON.stringify(dimensionCues) + '. Example shape: {"nextDimension":"NIFLHEIM","shiftDelaySeconds":40,"globalEvent":"BLIZZARD","modifiers":{"gravity":1,"friction":0.25,"hazardIntensity":0.75},"transitionCue":"FROST_WIND"}. Context: ' + JSON.stringify(c) }] }], generationConfig: { responseMimeType: 'application/json', temperature: 0.9 } })
+        body: JSON.stringify({ contents: [{ parts: [{ text: 'You are a fair game director. Return JSON only. Choose a dimension from this list: ' + allowed.join(', ') + '. Delay ' + bounds.minDelay + '-' + bounds.maxDelay + ' seconds. globalEvent NONE, ASH_FALL only for MUSPELHEIM, or BLIZZARD only for NIFLHEIM. modifiers gravity 0.8-1.2, friction 0.1-1, hazardIntensity 0.5-1. transitionCue must match this mapping: ' + JSON.stringify(dimensionCues) + '. Example shape: {"nextDimension":"NIFLHEIM","shiftDelaySeconds":40,"globalEvent":"BLIZZARD","modifiers":{"gravity":1,"friction":0.25,"hazardIntensity":0.75},"transitionCue":"FROST_WIND"}. Context: ' + JSON.stringify(c) }] }], generationConfig: { responseMimeType: 'application/json', temperature: 0.9 } })
       });
       if (!response.ok) throw new Error('Provider unavailable');
       const body = await response.json() as { candidates?: { content?: { parts?: { text?: string }[] } }[] };
       const d = validateDecision(JSON.parse(body.candidates?.[0]?.content?.parts?.[0]?.text || ''), c.currentDimension);
-      if (!d) throw new Error('Invalid decision');
+      if (!d || !allowed.includes(d.nextDimension)) throw new Error('Invalid decision');
       return { decision: d, source: 'ai' };
     } catch (error) { console.warn('Director fallback:', error instanceof Error ? error.message : 'provider failure'); }
   }
-  return { decision: fallback(c), source: 'fallback' };
+  return { decision: baseline, source: 'fallback' };
 }
 

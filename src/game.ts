@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { otherDimension, shiftDimensions, type Dimension, type Decision } from '../shared/contracts';
+import { otherDimension, realmTickets, type Dimension, type Decision } from '../shared/contracts';
 import { createWorld, prepareWorld, disposeGroup, height, hazards, landmarks, EXTENT, random } from './world';
 import { createExtractionBeacon } from './extractionBeacon';
 import { advanceExtraction, idleExtraction, extractionRules, scoring, type Outcome, type RunResult } from '../shared/solo';
@@ -126,7 +126,7 @@ export class Game {
     this.avatar=this.explorer.root;
     const rivalPlayer=rival?.room.players.find(p=>p.id===rival.playerId);
     this.session = session; this.seed = rival?.room.seed ?? session?.seed ?? Math.floor(Math.random()*999999)+1; this.source = rival ? 'match server' : session?.source ?? 'offline';
-    this.dimension=rivalPlayer?.dimension ?? session?.dimension ?? spawnRealm(Math.random()*shiftDimensions.length);
+    this.dimension=rivalPlayer?.dimension ?? session?.dimension ?? spawnRealm(Math.random()*realmTickets().length);
     this.deadline = performance.now() + (session ? session.scheduledAt-session.serverNow : 35000);
     this.reduced = reduced;
     this.quality=quality;
@@ -241,7 +241,7 @@ export class Game {
   private async shift() {
     if (this.busy) return;
     this.busy=true;
-    let next = otherDimension(this.dimension,Math.floor(Math.random()*(shiftDimensions.length-1)));
+    let next = otherDimension(this.dimension,Math.floor(Math.random()*0x100000000));
     const proposal = this.session?.decision;
     if (this.session) {
       try {

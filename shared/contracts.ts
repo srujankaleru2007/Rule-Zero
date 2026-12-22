@@ -3,6 +3,10 @@ export type Dimension = typeof dimensions[number];
 // Legacy worlds remain readable, but the Director cannot select Void.
 // Midgard is an ending destination and never belongs to the shift pool.
 export const shiftDimensions:Dimension[] = dimensions.filter(d=>d!=='VOID' && d!=='MIDGARD');
+// Four tickets make Muspelheim more common while retaining every active realm.
+export function realmTickets(exclude?:Dimension):Dimension[] {
+  return shiftDimensions.filter(d=>d!==exclude).flatMap(d=>d==='MUSPELHEIM' ? [d,d,d,d] : [d]);
+}
 export type Decision = {
   nextDimension: Dimension;
   shiftDelaySeconds: number;
@@ -21,6 +25,6 @@ export function isDimension(value:unknown):value is Dimension {
   return typeof value==='string' && (dimensions as readonly string[]).includes(value);
 }
 export function otherDimension(d: Dimension, entropy=0): Dimension {
-  const choices=shiftDimensions.filter(x=>x!==d);
+  const choices=realmTickets(d);
   return choices[((Math.floor(entropy)%choices.length)+choices.length)%choices.length];
 }
