@@ -48,6 +48,9 @@ importers:
       concurrently:
         specifier: ^10.1.0
         version: 10.1.0
+      meshoptimizer:
+        specifier: 1.1.1
+        version: 1.1.1
       tsx:
         specifier: ^4.23.16
         version: 4.23.16
