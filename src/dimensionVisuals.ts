@@ -1,0 +1,17 @@
+import type { Dimension } from '../shared/contracts';
+
+export const visuals:Record<Dimension,{
+  low:number; high:number; rock:number; accent:number; sky:number; zenith:number;
+  sun:number; light:number; ground:number; fog:number; particles:number;
+}> = {
+  ASGARD:{low:0x615039,high:0xc8a765,rock:0x88734d,accent:0xffdb84,sky:0xb5c5d3,zenith:0x537aa0,sun:0xffe4a3,light:0xffe5b3,ground:0x6c5c4a,fog:.0055,particles:0xffdf87},
+  HELHEIM:{low:0x202f35,high:0x536d69,rock:0x425451,accent:0x7cceb6,sky:0x536e71,zenith:0x202d39,sun:0xa6d3ce,light:0xa9c9c3,ground:0x293737,fog:.013,particles:0x89cabb},
+  MIDGARD:{low:0x465638,high:0x86965c,rock:0x716c61,accent:0xc5d49a,sky:0xa9c6dc,zenith:0x527ba1,sun:0xffe6b6,light:0xffe8c9,ground:0x535e4c,fog:.006,particles:0xe5e5c6},
+  VANAHEIM:{low:0x304232,high:0x819958,rock:0x59674b,accent:0xa8d979,sky:0xa5b8a0,zenith:0x426957,sun:0xffe5a4,light:0xffe6bb,ground:0x40553c,fog:.008,particles:0xd8f6a0},
+  MUSPELHEIM:{low:0x272329,high:0x766963,rock:0x494048,accent:0xff8038,sky:0xc07150,zenith:0x231c32,sun:0xffaa62,light:0xffd2a2,ground:0x51353a,fog:.0053,particles:0xffb877},
+  NIFLHEIM:{low:0x435c78,high:0xd1e2f0,rock:0x809db3,accent:0x91deff,sky:0x8cabc9,zenith:0x263b65,sun:0xd4ebff,light:0xd1efff,ground:0x465c80,fog:.0085,particles:0xe0f5ff},
+  ALFHEIM:{low:0x354038,high:0x91a573,rock:0x687c67,accent:0xc7ef99,sky:0xb5b5a1,zenith:0x4b6280,sun:0xffe9ae,light:0xffe7bc,ground:0x445847,fog:.007,particles:0xd7ffab},
+  NIDAVELLIR:{low:0x302d32,high:0x817166,rock:0x665349,accent:0xf4b75c,sky:0x947363,zenith:0x353145,sun:0xffc079,light:0xffd4a4,ground:0x443a42,fog:.008,particles:0xf6c078},
+  VOID:{low:0x27243c,high:0x73698c,rock:0x51486b,accent:0xc18aff,sky:0x66558b,zenith:0x17162f,sun:0xd8a9ff,light:0xd7bdff,ground:0x352b54,fog:.009,particles:0xd9aaff},
+  JOTUNHEIM:{low:0x394548,high:0x929c8c,rock:0x616d6a,accent:0x99d8bd,sky:0x8eaaa9,zenith:0x415c70,sun:0xd4ede1,light:0xd1e9df,ground:0x465751,fog:.008,particles:0xb3e8d0}
+};

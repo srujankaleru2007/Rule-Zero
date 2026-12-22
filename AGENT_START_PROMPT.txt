@@ -1,0 +1,11 @@
+You are the coding agent for RULE ZERO. First inspect the repository and read every file in the RULE ZERO AI Agent Handoff Pack, especially AGENT_INSTRUCTIONS.md. Do not start coding blindly.
+
+The central mechanic is non-negotiable: each player explores one continuous geographical world. At an AI-directed, unpredictable, player-specific time, that player's entire world transforms into another dimension while the player's underlying geographical position and orientation remain anchored. This is not a portal, map teleport, level change, local biome swap, or texture-only recolor.
+
+Different multiplayer players may occupy different dimensions at the same time and receive independent shift schedules. Keep shared match/scoring state separate from each player's dimension state. Cross-dimension visibility and interaction are undecided; do not invent a complex system for them.
+
+The AI Game Director proposes the next dimension, a bounded delay, and optional allowed events/modifiers. The backend validates all output and schedules the event. The game engine executes the transition. Never call AI in the frame loop. Keep provider keys on the server. Implement a deterministic fallback so the game works without AI credentials.
+
+Start with repository reconnaissance. Then propose a small, testable implementation plan and identify the first vertical-slice milestone. Prioritize a working third-person controller, a compact continuous region, Muspelheim and Niflheim representations of the same geography, whole-world transformation with position continuity, and a simple exploration/survival scoring loop. Add multiplayer only after the solo core is stable.
+
+Use the existing repository's stack where reasonable. Do not overwrite useful code. Check asset licences. After each meaningful change, run the relevant build/tests and report exact results and limitations. Do not claim untested features are complete.

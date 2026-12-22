@@ -1,0 +1,39 @@
+{
+  "match": {
+    "matchId": "string",
+    "worldSeed": "number",
+    "startedAt": "unix_timestamp",
+    "status": "waiting | running | ended"
+  },
+  "player": {
+    "playerId": "string",
+    "position": { "x": "number", "y": "number", "z": "number" },
+    "orientation": { "x": "number", "y": "number", "z": "number" },
+    "currentDimension": "MUSPELHEIM | NIFLHEIM | ALFHEIM | NIDAVELLIR | VOID | JOTUNHEIM",
+    "previousDimension": "string | null",
+    "lastShiftAt": "unix_timestamp",
+    "pendingShift": {
+      "eventId": "string",
+      "targetDimension": "string",
+      "scheduledAt": "unix_timestamp",
+      "globalEvent": "string | null",
+      "modifiers": {
+        "gravity": "number",
+        "friction": "number",
+        "hazardIntensity": "number"
+      }
+    },
+    "energy": "number",
+    "score": "number",
+    "survivalSeconds": "number"
+  },
+  "dimensionShiftEvent": {
+    "eventId": "string",
+    "matchId": "string",
+    "playerId": "string",
+    "targetDimension": "string",
+    "scheduledAt": "unix_timestamp",
+    "globalEvent": "string | null",
+    "modifiers": "object"
+  }
+}
