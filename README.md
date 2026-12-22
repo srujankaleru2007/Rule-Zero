@@ -1,6 +1,6 @@
 # RULE ZERO
 
-A browser-based third-person survival game about navigating a continuous world whose entire reality changes independently for each player. In Solo Survival, discover a way back to the real world.
+A browser-based survival game about navigating a continuous world whose entire reality changes independently for each player. In Solo Survival, discover a way back to the real world.
 
 The intended solo experience is **Awaken → Explore → Discover → Adapt → Activate → Escape**. Find clues and Reality Fragments, locate the shifting exit and survive the journey home. The game makes practising adaptation and decision-making under uncertainty engaging without claiming proven real-world improvement.
 
